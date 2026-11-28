@@ -1,0 +1,71 @@
+services:
+  prestalab-mysql:
+    image: mysql:8.0
+    container_name: prestalab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ENV_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${ENV_DB_NAME}
+      MYSQL_USER: ${ENV_DB_USERNAME}
+      MYSQL_PASSWORD: ${ENV_DB_PASSWORD}
+    volumes:
+      - prestalab-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      prestalab-net:
+        aliases:
+          - prestalab-mysql
+    restart: unless-stopped
+
+  prestalab-back:
+    image: prestalab-back:v1.0
+    build:
+      context: ./service
+    container_name: prestalab-back
+    environment:
+      DC_SERVER_PORT: ${ENV_SERVER_PORT}
+      DC_DB_URL: ${ENV_DB_URL}
+      DC_DB_USERNAME: ${ENV_DB_USERNAME}
+      DC_DB_PASSWORD: ${ENV_DB_PASSWORD}
+      DC_JWT_SECRET: ${ENV_JWT_SECRET}
+      DC_JWT_EXPIRATION_MINUTES: ${ENV_JWT_EXPIRATION_MINUTES}
+      DC_CORS_ORIGINS: ${ENV_CORS_ORIGINS}
+      DC_ADMIN_EMAIL: ${ENV_ADMIN_EMAIL}
+      DC_ADMIN_PASSWORD: ${ENV_ADMIN_PASSWORD}
+      DC_SEED_DEMO: ${ENV_SEED_DEMO}
+    ports:
+      - "8090:8080"
+    depends_on:
+      prestalab-mysql:
+        condition: service_healthy
+    networks:
+      prestalab-net:
+        aliases:
+          - prestalab-back
+    restart: unless-stopped
+
+  prestalab-front:
+    image: prestalab-front:v1.0
+    build:
+      context: ./client
+    container_name: prestalab-front
+    ports:
+      - "5174:80"
+    depends_on:
+      - prestalab-back
+    networks:
+      - prestalab-net
+    restart: unless-stopped
+
+networks:
+  prestalab-net:
+    name: prestalab-net
+
+volumes:
+  prestalab-data:
+    name: prestalab-data
