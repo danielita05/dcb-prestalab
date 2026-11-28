@@ -1,0 +1,85 @@
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { ClipboardList, FlaskConical, LayoutDashboard, LogOut, Package, PackageSearch, Users } from "lucide-react";
+import { useAuth } from "../auth";
+import { ROLES } from "../labels";
+import Badge from "./Badge";
+
+const LINKS = [
+  { to: "/inicio", label: "Inicio", icon: LayoutDashboard, roles: ["ADMIN", "ENCARGADO"] },
+  { to: "/catalogo", label: "Catálogo", icon: PackageSearch, roles: ["ADMIN", "ENCARGADO", "ALUMNO"] },
+  { to: "/mis-prestamos", label: "Mis préstamos", icon: ClipboardList, roles: ["ALUMNO"] },
+  { to: "/solicitudes", label: "Solicitudes", icon: ClipboardList, roles: ["ADMIN", "ENCARGADO"] },
+  { to: "/equipos", label: "Equipos", icon: Package, roles: ["ADMIN"] },
+  { to: "/usuarios", label: "Usuarios", icon: Users, roles: ["ADMIN"] },
+];
+
+export default function Layout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const links = LINKS.filter((l) => l.roles.includes(user.role));
+  const role = ROLES[user.role];
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-logo">
+            <FlaskConical size={22} />
+          </div>
+          <span>PrestaLab</span>
+        </div>
+        <nav className="nav">
+          {links.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className="nav-link">
+              <Icon size={20} />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="user-card">
+          <div className="avatar">{user.name.charAt(0).toUpperCase()}</div>
+          <div className="user-info">
+            <strong>{user.name}</strong>
+            <Badge tone={role.tone}>{role.label}</Badge>
+          </div>
+          <button className="icon-btn" onClick={handleLogout} aria-label="Cerrar sesión" title="Cerrar sesión">
+            <LogOut size={20} />
+          </button>
+        </div>
+      </aside>
+
+      <header className="topbar">
+        <div className="brand">
+          <div className="brand-logo">
+            <FlaskConical size={20} />
+          </div>
+          <span>PrestaLab</span>
+        </div>
+        <div className="topbar-right">
+          <Badge tone={role.tone}>{role.label}</Badge>
+          <button className="icon-btn" onClick={handleLogout} aria-label="Cerrar sesión">
+            <LogOut size={20} />
+          </button>
+        </div>
+      </header>
+
+      <main className="content">
+        <Outlet />
+      </main>
+
+      <nav className="bottom-nav">
+        {links.map(({ to, label, icon: Icon }) => (
+          <NavLink key={to} to={to} className="bottom-link">
+            <Icon size={20} />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}
