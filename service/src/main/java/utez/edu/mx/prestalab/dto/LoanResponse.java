@@ -24,7 +24,10 @@ public record LoanResponse(
         boolean overdue,
         String notes,
         LocalDateTime createdAt,
-        LocalDateTime returnedAt) {
+        LocalDateTime returnedAt,
+        String handledByName,
+        LocalDateTime handledAt,
+        String returnedToName) {
 
     public static LoanResponse from(Loan loan) {
         boolean overdue = loan.getStatus() == LoanStatus.APROBADO && loan.getDueDate().isBefore(LocalDate.now());
@@ -45,6 +48,9 @@ public record LoanResponse(
                 overdue,
                 loan.getNotes(),
                 loan.getCreatedAt(),
-                loan.getReturnedAt());
+                loan.getReturnedAt(),
+                loan.getHandledBy() == null ? null : loan.getHandledBy().getName(),
+                loan.getHandledAt(),
+                loan.getReturnedTo() == null ? null : loan.getReturnedTo().getName());
     }
 }

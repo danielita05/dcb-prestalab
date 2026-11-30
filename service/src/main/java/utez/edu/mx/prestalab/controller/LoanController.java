@@ -46,20 +46,21 @@ public class LoanController {
 
     @PatchMapping("/{id}/approve")
     @PreAuthorize("hasAnyRole('ADMIN', 'ENCARGADO')")
-    public LoanResponse approve(@PathVariable Long id) {
-        return LoanResponse.from(loanService.approve(id));
+    public LoanResponse approve(@PathVariable Long id, @AuthenticationPrincipal User user) {
+        return LoanResponse.from(loanService.approve(id, user));
     }
 
     @PatchMapping("/{id}/reject")
     @PreAuthorize("hasAnyRole('ADMIN', 'ENCARGADO')")
-    public LoanResponse reject(@PathVariable Long id, @Valid @RequestBody(required = false) RejectRequest request) {
-        return LoanResponse.from(loanService.reject(id, request == null ? null : request.notes()));
+    public LoanResponse reject(@PathVariable Long id, @Valid @RequestBody(required = false) RejectRequest request,
+                               @AuthenticationPrincipal User user) {
+        return LoanResponse.from(loanService.reject(id, request == null ? null : request.notes(), user));
     }
 
     @PatchMapping("/{id}/return")
     @PreAuthorize("hasAnyRole('ADMIN', 'ENCARGADO')")
-    public LoanResponse markReturned(@PathVariable Long id) {
-        return LoanResponse.from(loanService.markReturned(id));
+    public LoanResponse markReturned(@PathVariable Long id, @AuthenticationPrincipal User user) {
+        return LoanResponse.from(loanService.markReturned(id, user));
     }
 
     @PatchMapping("/{id}/cancel")
