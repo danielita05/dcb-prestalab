@@ -3,6 +3,8 @@ import { Building2, ClipboardList, FlaskConical, LayoutDashboard, LogOut, Packag
 import { useAuth } from "../auth";
 import { ROLES } from "../labels";
 import Badge from "./Badge";
+import InstallButton from "./InstallButton";
+import { useOnline } from "../hooks/usePwa";
 
 const LINKS = [
   { to: "/inicio", label: "Inicio", icon: LayoutDashboard, roles: ["ADMIN", "ENCARGADO"] },
@@ -20,6 +22,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const links = LINKS.filter((l) => l.roles.includes(user.role));
   const role = ROLES[user.role];
+  const online = useOnline();
 
   const handleLogout = () => {
     logout();
@@ -43,6 +46,10 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        <div className="sidebar-extra">
+          <InstallButton className="btn btn-ghost btn-sm btn-block" />
+          <span className={"net-dot " + (online ? "on" : "off")}>{online ? "En línea" : "Sin conexión"}</span>
+        </div>
         <div className="user-card">
           <Link to="/perfil" className="avatar" title="Mi perfil" aria-label="Mi perfil">{user.name.charAt(0).toUpperCase()}</Link>
           <div className="user-info">
@@ -63,6 +70,8 @@ export default function Layout() {
           <span>PrestaLab</span>
         </div>
         <div className="topbar-right">
+          <InstallButton className="icon-btn" compact />
+          {!online && <span className="net-dot off" aria-label="Sin conexión" />}
           <Badge tone={role.tone}>{role.label}</Badge>
           <Link to="/perfil" className="avatar avatar-sm" aria-label="Mi perfil">{user.name.charAt(0).toUpperCase()}</Link>
           <button className="icon-btn" onClick={handleLogout} aria-label="Cerrar sesión">
