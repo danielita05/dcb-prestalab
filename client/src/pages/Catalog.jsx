@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { PackageSearch, Search, Send } from "lucide-react";
+import { MapPin, PackageSearch, Search, Send } from "lucide-react";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { CATEGORIES, EQUIPMENT_STATUS, addDays, today } from "../labels";
@@ -18,6 +18,7 @@ export default function Catalog() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("TODOS");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [lab, setLab] = useState("");
   const [selected, setSelected] = useState(null);
 
   const load = () => api("/equipment").then(setItems).catch((e) => toast(e.message, "error"));
@@ -33,9 +34,16 @@ export default function Catalog() {
       (i) =>
         (category === "TODOS" || i.category === category) &&
         (!onlyAvailable || i.status === "DISPONIBLE") &&
+        (!lab || String(i.laboratory?.id) === lab) &&
         (!q || i.name.toLowerCase().includes(q) || i.serial.toLowerCase().includes(q))
     );
-  }, [items, query, category, onlyAvailable]);
+  }, [items, query, category, onlyAvailable, lab]);
+
+  const labs = useMemo(() => {
+    const map = new Map();
+    (items || []).forEach((i) => i.laboratory && map.set(i.laboratory.id, i.laboratory.name));
+    return [...map.entries()];
+  }, [items]);
 
   if (!items) return <Loader />;
 
@@ -46,8 +54,14 @@ export default function Catalog() {
       <div className="toolbar">
         <div className="input-icon search">
           <Search size={18} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o número de serie" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o número de serie" aria-label="Buscar equipo" />
         </div>
+        {labs.length > 0 && (
+          <select className="select-sm" value={lab} onChange={(e) => setLab(e.target.value)} aria-label="Filtrar por laboratorio">
+            <option value="">Todos los laboratorios</option>
+            {labs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        )}
         <label className="switch">
           <input type="checkbox" checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} />
           <span>Solo disponibles</span>
@@ -77,6 +91,7 @@ export default function Catalog() {
                 </div>
                 <h3>{item.name}</h3>
                 <span className="serial">{item.serial}</span>
+                {item.laboratory && <span className="lab-meta muted"><MapPin size={14} /> {item.laboratory.name}</span>}
                 <p className="muted">{item.description || "Sin descripción"}</p>
                 {user.role === "ALUMNO" && (
                   <button className="btn btn-primary btn-block" disabled={item.status !== "DISPONIBLE"} onClick={() => setSelected(item)}>

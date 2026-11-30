@@ -115,6 +115,12 @@ export default function Requests() {
                   <td data-label="Motivo" className="reason">{l.reason}</td>
                   <td data-label="Estado">
                     <Badge tone={l.overdue ? "rose" : LOAN_STATUS[l.status].tone}>{l.overdue ? "Vencido" : LOAN_STATUS[l.status].label}</Badge>
+                    {l.handledByName && (
+                      <span className="muted block audit">
+                        {l.status === "RECHAZADO" ? "Rechazó" : "Aprobó"}: {l.handledByName}
+                      </span>
+                    )}
+                    {l.returnedToName && <span className="muted block audit">Recibió: {l.returnedToName}</span>}
                   </td>
                   <td className="right actions">
                     {l.status === "PENDIENTE" && (

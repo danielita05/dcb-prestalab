@@ -1412,3 +1412,148 @@ textarea {
     min-width: 0;
   }
 }
+
+.audit {
+  margin-top: 4px;
+  font-size: 0.78rem;
+}
+
+.lab-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.lab-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lab-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+}
+
+.lab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-body h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.lab-body p {
+  margin: 0;
+}
+
+.lab-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.profile-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+}
+
+.avatar-lg {
+  width: 84px;
+  height: 84px;
+  font-size: 2rem;
+}
+
+.profile-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile-facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.profile-facts svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--lavender-dark);
+}
+
+.profile-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card-title svg {
+  color: var(--lavender-dark);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+a.avatar {
+  text-decoration: none;
+}
+
+@media (max-width: 820px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
