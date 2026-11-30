@@ -1,3 +1,4 @@
+import InstallButton from "../components/InstallButton";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, FlaskConical, Lock, Mail, ShieldCheck, Sparkles, Timer } from "lucide-react";
@@ -91,6 +92,7 @@ export default function Login() {
               </div>
             </div>
           )}
+          <div className="login-install"><InstallButton /></div>
         </form>
       </section>
     </div>
