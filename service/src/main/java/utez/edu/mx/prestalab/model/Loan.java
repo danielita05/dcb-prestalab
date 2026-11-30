@@ -38,6 +38,14 @@ public class Loan {
 
     private LocalDateTime returnedAt;
 
+    @ManyToOne
+    private User handledBy;
+
+    private LocalDateTime handledAt;
+
+    @ManyToOne
+    private User returnedTo;
+
     public Long getId() { return id; }
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
@@ -56,4 +64,10 @@ public class Loan {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getReturnedAt() { return returnedAt; }
     public void setReturnedAt(LocalDateTime returnedAt) { this.returnedAt = returnedAt; }
+    public User getHandledBy() { return handledBy; }
+    public void setHandledBy(User handledBy) { this.handledBy = handledBy; }
+    public LocalDateTime getHandledAt() { return handledAt; }
+    public void setHandledAt(LocalDateTime handledAt) { this.handledAt = handledAt; }
+    public User getReturnedTo() { return returnedTo; }
+    public void setReturnedTo(User returnedTo) { this.returnedTo = returnedTo; }
 }
