@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, ClipboardList, MessageSquare, XCircle } from "lucide-react";
+import { CalendarDays, ClipboardList, MessageSquare, XCircle, MapPin } from "lucide-react";
 import { api } from "../api";
 import { LOAN_STATUS, formatDate } from "../labels";
 import PageHeader from "../components/PageHeader";
@@ -76,6 +76,10 @@ export default function MyLoans() {
                 </div>
                 <span className="muted"><CalendarDays size={15} /> {formatDate(l.startDate)} → {formatDate(l.dueDate)}</span>
                 <p>{l.reason}</p>
+                {l.laboratoryName && <span className="muted"><MapPin size={15} /> Recógelo en {l.laboratoryName}</span>}
+                {l.handledByName && (
+                  <span className="muted audit">{l.status === "RECHAZADO" ? "Revisó" : "Aprobó"} {l.handledByName} el {formatDate(l.handledAt)}</span>
+                )}
                 {l.notes && <p className="note"><MessageSquare size={15} /> {l.notes}</p>}
                 {l.overdue && <p className="note note-danger">Este préstamo ya venció, devuelve el equipo lo antes posible.</p>}
               </div>
