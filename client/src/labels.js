@@ -1,7 +1,7 @@
 import { Camera, Cpu, Laptop, Microscope, Projector, Tablet } from "lucide-react";
 
 export const ROLES = {
-  ADMIN: { label: "Administrador", tone: "lavender" },
+  ADMIN: { label: "Super Admin", tone: "lavender" },
   ENCARGADO: { label: "Encargado", tone: "sky" },
   ALUMNO: { label: "Alumno", tone: "mint" },
 };
@@ -50,3 +50,7 @@ export const addDays = (date, days) => {
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 10);
 };
+
+export const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{8,64}$/;
+export const PASSWORD_HINT = "De 8 a 64 caracteres, con al menos una letra y un número";
+export const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
