@@ -35,9 +35,9 @@ Los puertos de los contenedores **no** se abren en el Security Group. Todo entra
 |---|---|---|
 | `prestalab-front` | 5174 (solo lo usa el nginx de la EC2) | 80 |
 | `prestalab-back` | ninguno | 8080 |
-| `prestalab-mysql` | ninguno | 3306 |
+| `prestalab-mysql` | `127.0.0.1:3307`, solo dentro de la EC2 | 3306 |
 
-El back y MySQL solo se ven dentro de la red `prestalab-net`. El front reenvía `/prestalab-api/` al back por esa red. El 5174 no está en el Security Group, así que desde internet no se alcanza.
+El back solo se ve dentro de la red `prestalab-net`. MySQL además escucha en `127.0.0.1:3307` de la EC2, que no es alcanzable desde internet, para poder abrir la base con DataGrip por un túnel SSH (ver sección 7.1). El front reenvía `/prestalab-api/` al back por esa red. El 5174 no está en el Security Group, así que desde internet no se alcanza.
 
 Si otro proyecto del equipo ya usa el 5174, cambia el puerto izquierdo de `prestalab-front` en `docker-compose.yml` y el `proxy_pass` del paso 5.
 
@@ -178,6 +178,18 @@ docker network inspect prestalab-net
 docker exec prestalab-front wget -qO- http://prestalab-back:8080/health
 curl -s https://tudominio.duckdns.org/prestalab-api/health
 ```
+
+### 7.1 Ver la base de producción en DataGrip
+
+1. Nueva conexión MySQL.
+2. Pestaña **SSH/SSL**: activa *Use SSH tunnel*.
+   - Host: IP de la EC2. Puerto: 22. Usuario: `ubuntu`.
+   - Autenticación: *Key pair*, con la llave `.pem` de la EC2.
+3. Pestaña **General**:
+   - Host: `127.0.0.1`. Puerto: `3307`.
+   - Usuario, contraseña y base: los valores de `ENV_DB_USERNAME`, `ENV_DB_PASSWORD` y `ENV_DB_NAME`.
+
+El puerto 3307 no se abre en el Security Group: solo se llega a él a través del túnel SSH.
 
 ## 8. Problemas comunes
 
