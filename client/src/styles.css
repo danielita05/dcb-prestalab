@@ -1671,3 +1671,10 @@ a.avatar {
     justify-content: center;
   }
 }
+
+.date-range {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
