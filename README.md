@@ -14,16 +14,16 @@ El front es una **PWA**: se puede instalar en el celular o la computadora y avis
 
 | Acción | Super Admin | Encargado | Alumno |
 |---|:---:|:---:|:---:|
-| Ver catálogo de equipos | ✅ | ✅ | ✅ |
-| Editar su perfil y cambiar su contraseña | ✅ | ✅ | ✅ |
-| Solicitar un préstamo | ❌ | ❌ | ✅ |
-| Ver y cancelar sus solicitudes | ❌ | ❌ | ✅ |
-| Ver panel de inicio (estadísticas) | ✅ | ✅ | ❌ |
-| Aprobar / rechazar solicitudes | ✅ | ✅ | ❌ |
-| Registrar devoluciones | ✅ | ✅ | ❌ |
-| CRUD de equipos | ✅ | ❌ | ❌ |
-| CRUD de laboratorios | ✅ | ❌ | ❌ |
-| CRUD de usuarios, roles, acceso y restablecer contraseñas | ✅ | ❌ | ❌ |
+| Ver catálogo de equipos | Sí | Sí | Sí |
+| Editar su perfil y cambiar su contraseña | Sí | Sí | Sí |
+| Solicitar un préstamo | No | No | Sí |
+| Ver y cancelar sus solicitudes | No | No | Sí |
+| Ver panel de inicio (estadísticas) | Sí | Sí | No |
+| Aprobar / rechazar solicitudes | Sí | Sí | No |
+| Registrar devoluciones | Sí | Sí | No |
+| CRUD de equipos | Sí | No | No |
+| CRUD de laboratorios | Sí | No | No |
+| CRUD de usuarios, roles, acceso y restablecer contraseñas | Sí | No | No |
 
 El RBAC se aplica en dos capas:
 
