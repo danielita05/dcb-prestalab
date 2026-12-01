@@ -45,7 +45,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <PageHeader title={"Hola, " + user.name.split(" ")[0] + " 👋"} subtitle="Así va el laboratorio hoy" />
+      <PageHeader title={"Hola, " + user.name.split(" ")[0]} subtitle="Así va el laboratorio hoy" />
 
       <div className="stats">
         {cards.map(({ label, value, icon: Icon, tone }) => (
