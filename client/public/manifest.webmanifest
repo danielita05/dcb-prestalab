@@ -1,0 +1,19 @@
+{
+  "name": "PrestaLab · Préstamo de equipo de laboratorio",
+  "short_name": "PrestaLab",
+  "description": "Solicita, aprueba y controla el préstamo de equipo de laboratorio.",
+  "id": "/prestalab/",
+  "start_url": "/prestalab/",
+  "scope": "/prestalab/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "es-MX",
+  "background_color": "#FFF8F0",
+  "theme_color": "#B8A9E8",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/prestalab/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/prestalab/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/prestalab/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

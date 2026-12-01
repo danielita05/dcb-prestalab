@@ -6,6 +6,14 @@ pipeline {
         ENV_FILE = credentials('prestalab-env')
     }
     stages {
+        stage('Pruebas') {
+            steps {
+                echo 'Ejecutando pruebas del back...'
+                sh '''
+                    docker run --rm -e MAVEN_OPTS=-Xmx512m -v "$WORKSPACE/service":/src:ro -v prestalab-m2:/root/.m2 maven:3.9-eclipse-temurin-21 sh -c "cp -r /src /app && cd /app && mvn -B test"
+                '''
+            }
+        }
         stage('Detener servicios') {
             steps {
                 echo 'Deteniendo contenedores...'

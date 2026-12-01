@@ -11,11 +11,12 @@ import ConfirmModal from "../components/ConfirmModal";
 import Modal from "../components/Modal";
 import { useToast } from "../components/Toast";
 
-const EMPTY = { name: "", category: "LAPTOP", serial: "", description: "", status: "DISPONIBLE" };
+const EMPTY = { name: "", category: "LAPTOP", serial: "", description: "", status: "DISPONIBLE", laboratoryId: "" };
 
 export default function EquipmentAdmin() {
   const toast = useToast();
   const [items, setItems] = useState(null);
+  const [labs, setLabs] = useState([]);
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -24,6 +25,7 @@ export default function EquipmentAdmin() {
 
   useEffect(() => {
     load();
+    api("/laboratories").then(setLabs).catch(() => setLabs([]));
   }, []);
 
   const remove = async () => {
@@ -60,6 +62,7 @@ export default function EquipmentAdmin() {
                 <th>Equipo</th>
                 <th>Categoría</th>
                 <th>Serie</th>
+                <th>Laboratorio</th>
                 <th>Estado</th>
                 <th className="right">Acciones</th>
               </tr>
@@ -78,6 +81,7 @@ export default function EquipmentAdmin() {
                   </td>
                   <td data-label="Categoría">{CATEGORIES[item.category].label}</td>
                   <td data-label="Serie"><span className="serial">{item.serial}</span></td>
+                  <td data-label="Laboratorio">{item.laboratory ? item.laboratory.name : <span className="muted">Sin asignar</span>}</td>
                   <td data-label="Estado"><Badge tone={EQUIPMENT_STATUS[item.status].tone}>{EQUIPMENT_STATUS[item.status].label}</Badge></td>
                   <td className="right actions">
                     <button className="icon-btn" onClick={() => setEditing(item)} aria-label="Editar" title="Editar"><Pencil size={18} /></button>
@@ -93,6 +97,7 @@ export default function EquipmentAdmin() {
       {editing && (
         <EquipmentForm
           initial={editing}
+          labs={labs}
           onClose={() => setEditing(null)}
           onSaved={(msg) => {
             setEditing(null);
@@ -117,9 +122,9 @@ export default function EquipmentAdmin() {
   );
 }
 
-function EquipmentForm({ initial, onClose, onSaved }) {
+function EquipmentForm({ initial, labs, onClose, onSaved }) {
   const isEdit = Boolean(initial.id);
-  const [form, setForm] = useState({ ...EMPTY, ...initial, description: initial.description || "" });
+  const [form, setForm] = useState({ ...EMPTY, ...initial, description: initial.description || "", laboratoryId: initial.laboratory ? String(initial.laboratory.id) : "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -136,7 +141,7 @@ function EquipmentForm({ initial, onClose, onSaved }) {
     setBusy(true);
     setServerError("");
     try {
-      const body = { name: form.name, category: form.category, serial: form.serial, description: form.description, status: form.status };
+      const body = { name: form.name, category: form.category, serial: form.serial, description: form.description, status: form.status, laboratoryId: form.laboratoryId ? Number(form.laboratoryId) : null };
       await api(isEdit ? "/equipment/" + initial.id : "/equipment", { method: isEdit ? "PUT" : "POST", body });
       onSaved(isEdit ? "Equipo actualizado" : "Equipo agregado");
     } catch (err) {
@@ -159,7 +164,7 @@ function EquipmentForm({ initial, onClose, onSaved }) {
       <form id="equipment-form" className="form" onSubmit={submit} noValidate>
         <label className="field">
           <span>Nombre</span>
-          <input value={form.name} onChange={set("name")} placeholder="Ej. Laptop HP ProBook" />
+          <input value={form.name} maxLength={120} onChange={set("name")} placeholder="Ej. Laptop HP ProBook" />
           {errors.name && <small className="field-error">{errors.name}</small>}
         </label>
         <div className="form-row">
@@ -175,6 +180,14 @@ function EquipmentForm({ initial, onClose, onSaved }) {
             {errors.serial && <small className="field-error">{errors.serial}</small>}
           </label>
         </div>
+        <div className="form-row">
+        <label className="field">
+          <span>Laboratorio</span>
+          <select value={form.laboratoryId} onChange={set("laboratoryId")}>
+            <option value="">Sin asignar</option>
+            {labs.map((lab) => <option key={lab.id} value={lab.id}>{lab.name}</option>)}
+          </select>
+        </label>
         <label className="field">
           <span>Estado</span>
           <select value={form.status} onChange={set("status")} disabled={form.status === "PRESTADO"}>
@@ -184,6 +197,7 @@ function EquipmentForm({ initial, onClose, onSaved }) {
           </select>
           {form.status === "PRESTADO" && <small className="muted">El estado cambia solo cuando se registre la devolución.</small>}
         </label>
+        </div>
         <label className="field">
           <span>Descripción</span>
           <textarea rows={3} maxLength={500} value={form.description} onChange={set("description")} placeholder="Características, accesorios incluidos..." />

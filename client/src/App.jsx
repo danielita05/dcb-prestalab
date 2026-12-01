@@ -8,6 +8,8 @@ import MyLoans from "./pages/MyLoans";
 import Requests from "./pages/Requests";
 import EquipmentAdmin from "./pages/EquipmentAdmin";
 import UsersAdmin from "./pages/UsersAdmin";
+import LabsAdmin from "./pages/LabsAdmin";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 function RequireRole({ roles, children }) {
@@ -36,7 +38,9 @@ export default function App() {
         <Route path="mis-prestamos" element={<RequireRole roles={["ALUMNO"]}><MyLoans /></RequireRole>} />
         <Route path="solicitudes" element={<RequireRole roles={["ADMIN", "ENCARGADO"]}><Requests /></RequireRole>} />
         <Route path="equipos" element={<RequireRole roles={["ADMIN"]}><EquipmentAdmin /></RequireRole>} />
+        <Route path="laboratorios" element={<RequireRole roles={["ADMIN"]}><LabsAdmin /></RequireRole>} />
         <Route path="usuarios" element={<RequireRole roles={["ADMIN"]}><UsersAdmin /></RequireRole>} />
+        <Route path="perfil" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

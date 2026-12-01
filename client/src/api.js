@@ -18,6 +18,7 @@ export const session = {
   clear: () => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+    if ("caches" in window) caches.delete("prestalab-api");
   },
 };
 
@@ -26,11 +27,15 @@ export async function api(path, { method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
 
+  if (method !== "GET" && !navigator.onLine) {
+    throw new Error("Estás sin conexión. Podrás hacer esta acción cuando vuelvas a tener internet.");
+  }
+
   let res;
   try {
     res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   } catch {
-    throw new Error("No se pudo conectar con el servidor");
+    throw new Error(navigator.onLine ? "No se pudo conectar con el servidor" : "Estás sin conexión, revisa tu internet");
   }
 
   if (res.status === 401 && path !== "/auth/login") {

@@ -10,6 +10,7 @@ import utez.edu.mx.prestalab.dto.EquipmentRequest;
 import utez.edu.mx.prestalab.model.Equipment;
 import utez.edu.mx.prestalab.model.EquipmentStatus;
 import utez.edu.mx.prestalab.repository.EquipmentRepository;
+import utez.edu.mx.prestalab.repository.LaboratoryRepository;
 import utez.edu.mx.prestalab.repository.LoanRepository;
 
 import java.util.List;
@@ -20,10 +21,12 @@ public class EquipmentController {
 
     private final EquipmentRepository equipmentRepository;
     private final LoanRepository loanRepository;
+    private final LaboratoryRepository laboratoryRepository;
 
-    public EquipmentController(EquipmentRepository equipmentRepository, LoanRepository loanRepository) {
+    public EquipmentController(EquipmentRepository equipmentRepository, LoanRepository loanRepository, LaboratoryRepository laboratoryRepository) {
         this.equipmentRepository = equipmentRepository;
         this.loanRepository = loanRepository;
+        this.laboratoryRepository = laboratoryRepository;
     }
 
     @GetMapping
@@ -83,5 +86,7 @@ public class EquipmentController {
         if (request.status() != null && request.status() != EquipmentStatus.PRESTADO) {
             equipment.setStatus(request.status());
         }
+        equipment.setLaboratory(request.laboratoryId() == null ? null : laboratoryRepository.findById(request.laboratoryId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "El laboratorio no existe")));
     }
 }
