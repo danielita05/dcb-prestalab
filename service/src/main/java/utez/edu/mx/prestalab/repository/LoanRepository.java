@@ -15,6 +15,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     List<Loan> findByUserOrderByCreatedAtDesc(User user);
     boolean existsByUserAndEquipmentAndStatusIn(User user, Equipment equipment, Collection<LoanStatus> statuses);
     boolean existsByEquipment(Equipment equipment);
+    boolean existsByUser(User user);
     long countByStatus(LoanStatus status);
     long countByStatusAndDueDateBefore(LoanStatus status, LocalDate date);
 }

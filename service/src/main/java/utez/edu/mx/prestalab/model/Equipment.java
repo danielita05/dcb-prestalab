@@ -26,6 +26,9 @@ public class Equipment {
     @Column(nullable = false)
     private EquipmentStatus status = EquipmentStatus.DISPONIBLE;
 
+    @ManyToOne
+    private Laboratory laboratory;
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -37,4 +40,6 @@ public class Equipment {
     public void setDescription(String description) { this.description = description; }
     public EquipmentStatus getStatus() { return status; }
     public void setStatus(EquipmentStatus status) { this.status = status; }
+    public Laboratory getLaboratory() { return laboratory; }
+    public void setLaboratory(Laboratory laboratory) { this.laboratory = laboratory; }
 }

@@ -13,12 +13,17 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
+  const updateUser = (next) => {
+    session.save(session.token(), next);
+    setUser(next);
+  };
+
   const logout = () => {
     session.clear();
     setUser(null);
   };
 
-  return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, login, logout, updateUser }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

@@ -785,10 +785,15 @@ textarea {
 }
 
 .loan-main .muted {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 6px;
   font-size: 0.88rem;
+}
+
+.loan-main .muted svg {
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .loan-title {
@@ -1410,5 +1415,259 @@ textarea {
 
   .toast {
     min-width: 0;
+  }
+}
+
+.audit {
+  margin-top: 4px;
+  font-size: 0.78rem;
+}
+
+.lab-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.lab-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lab-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+}
+
+.lab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-body h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.lab-body p {
+  margin: 0;
+}
+
+.lab-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.profile-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+}
+
+.avatar-lg {
+  width: 84px;
+  height: 84px;
+  font-size: 2rem;
+}
+
+.profile-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile-facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.profile-facts svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--lavender-dark);
+}
+
+.profile-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card-title svg {
+  color: var(--lavender-dark);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+a.avatar {
+  text-decoration: none;
+}
+
+@media (max-width: 820px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.network-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: banner-in 0.25s ease-out;
+}
+
+.network-banner.is-offline {
+  background: var(--lemon-soft);
+  border: 1.5px solid var(--lemon);
+  color: var(--lemon-dark);
+}
+
+.network-banner.is-online {
+  background: var(--mint-soft);
+  border: 1.5px solid var(--mint);
+  color: var(--mint-dark);
+}
+
+.network-banner svg {
+  flex-shrink: 0;
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.sidebar-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 4px 10px;
+}
+
+.net-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.net-dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint-dark);
+}
+
+.net-dot.off::before {
+  background: var(--lemon-dark);
+}
+
+.topbar .net-dot {
+  font-size: 0;
+}
+
+.login-install {
+  display: flex;
+  justify-content: center;
+}
+
+.login-install:empty {
+  display: none;
+}
+
+@media (min-width: 821px) {
+  body:has(.sidebar) .network-banner {
+    left: calc(50% + var(--sidebar) / 2);
+  }
+}
+
+@media (max-width: 820px) {
+  .network-banner {
+    border-radius: 16px;
+  }
+
+  body:has(.bottom-nav) .network-banner {
+    bottom: 84px;
+  }
+}
+
+@media (max-width: 520px) {
+  .loan-card {
+    flex-wrap: wrap;
+  }
+
+  .loan-card > .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

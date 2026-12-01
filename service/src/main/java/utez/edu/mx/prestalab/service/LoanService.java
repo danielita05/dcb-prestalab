@@ -56,32 +56,37 @@ public class LoanService {
     }
 
     @Transactional
-    public Loan approve(Long id) {
+    public Loan approve(Long id, User actor) {
         Loan loan = find(id);
         requireStatus(loan, LoanStatus.PENDIENTE);
         if (loan.getEquipment().getStatus() != EquipmentStatus.DISPONIBLE) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El equipo ya no está disponible");
         }
         loan.setStatus(LoanStatus.APROBADO);
+        loan.setHandledBy(actor);
+        loan.setHandledAt(LocalDateTime.now());
         loan.getEquipment().setStatus(EquipmentStatus.PRESTADO);
         return loan;
     }
 
     @Transactional
-    public Loan reject(Long id, String notes) {
+    public Loan reject(Long id, String notes, User actor) {
         Loan loan = find(id);
         requireStatus(loan, LoanStatus.PENDIENTE);
         loan.setStatus(LoanStatus.RECHAZADO);
+        loan.setHandledBy(actor);
+        loan.setHandledAt(LocalDateTime.now());
         loan.setNotes(notes == null || notes.isBlank() ? null : notes.trim());
         return loan;
     }
 
     @Transactional
-    public Loan markReturned(Long id) {
+    public Loan markReturned(Long id, User actor) {
         Loan loan = find(id);
         requireStatus(loan, LoanStatus.APROBADO);
         loan.setStatus(LoanStatus.DEVUELTO);
         loan.setReturnedAt(LocalDateTime.now());
+        loan.setReturnedTo(actor);
         loan.getEquipment().setStatus(EquipmentStatus.DISPONIBLE);
         return loan;
     }
