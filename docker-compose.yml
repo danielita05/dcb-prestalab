@@ -7,6 +7,8 @@ services:
       MYSQL_DATABASE: ${ENV_DB_NAME}
       MYSQL_USER: ${ENV_DB_USERNAME}
       MYSQL_PASSWORD: ${ENV_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"
     volumes:
       - prestalab-data:/var/lib/mysql
     healthcheck:
