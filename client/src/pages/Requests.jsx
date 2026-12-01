@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Inbox, RotateCcw, Search, X } from "lucide-react";
+import { ArrowRight, Check, Inbox, RotateCcw, Search, X } from "lucide-react";
 import { api } from "../api";
 import { LOAN_STATUS, formatDate } from "../labels";
 import PageHeader from "../components/PageHeader";
@@ -111,7 +111,7 @@ export default function Requests() {
                     <strong>{l.userName}</strong>
                     <span className="muted block">{l.userEmail}</span>
                   </td>
-                  <td data-label="Fechas">{formatDate(l.startDate)} → {formatDate(l.dueDate)}</td>
+                  <td data-label="Fechas"><span className="date-range">{formatDate(l.startDate)} <ArrowRight size={14} /> {formatDate(l.dueDate)}</span></td>
                   <td data-label="Motivo" className="reason">{l.reason}</td>
                   <td data-label="Estado">
                     <Badge tone={l.overdue ? "rose" : LOAN_STATUS[l.status].tone}>{l.overdue ? "Vencido" : LOAN_STATUS[l.status].label}</Badge>

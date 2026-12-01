@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, ClipboardList, MessageSquare, XCircle, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardList, MessageSquare, XCircle, MapPin } from "lucide-react";
 import { api } from "../api";
 import { LOAN_STATUS, formatDate } from "../labels";
 import PageHeader from "../components/PageHeader";
@@ -74,7 +74,7 @@ export default function MyLoans() {
                   <strong>{l.equipmentName}</strong>
                   <Badge tone={l.overdue ? "rose" : LOAN_STATUS[l.status].tone}>{l.overdue ? "Vencido" : LOAN_STATUS[l.status].label}</Badge>
                 </div>
-                <span className="muted"><CalendarDays size={15} /> {formatDate(l.startDate)} → {formatDate(l.dueDate)}</span>
+                <span className="muted"><CalendarDays size={15} /> {formatDate(l.startDate)} <ArrowRight size={14} /> {formatDate(l.dueDate)}</span>
                 <p>{l.reason}</p>
                 {l.laboratoryName && <span className="muted"><MapPin size={15} /> Recógelo en {l.laboratoryName}</span>}
                 {l.handledByName && (
