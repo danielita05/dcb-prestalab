@@ -5,7 +5,6 @@ import { Eye, EyeOff, FlaskConical, Lock, Mail, ShieldCheck, Sparkles, Timer } f
 import { homeFor, useAuth } from "../auth";
 
 const DEMO = [
-  { label: "Administrador", email: "admin@prestalab.mx", password: "Admin123!" },
   { label: "Encargado", email: "encargado@prestalab.mx", password: "Encargado123!" },
   { label: "Alumno", email: "alumno@prestalab.mx", password: "Alumno123!" },
 ];
