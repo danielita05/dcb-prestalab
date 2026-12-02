@@ -2,7 +2,7 @@
 
 Cómo cumple PrestaLab cada criterio de *Requerimientos para entrega de proyecto integrador* (Gestión del Proceso de Desarrollo de Software, septiembre a diciembre 2026), y dónde está la evidencia.
 
-Todo está desplegado en la EC2 y publicado en https://danielita05.duckdns.org/prestalab/. La guía de despliegue está en [DESPLIEGUE.md](DESPLIEGUE.md).
+Todo está desplegado en la EC2 y publicado en la EC2 del equipo: https://jid-equipo-devops.duckdns.org/prestalab/. La guía de despliegue está en [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## Generales
 
@@ -27,10 +27,10 @@ Todo está desplegado en la EC2 y publicado en https://danielita05.duckdns.org/p
 | Pipelines y webhooks bien configurados | Cumplido | Webhook `http://IP:8080/github-webhook/` y trigger *GitHub hook trigger for GITScm polling*. Paso 3 de la guía. |
 | IaC correcta [3] | Cumplido | `service/Dockerfile`, `client/Dockerfile`, `docker-compose.yml`, `Jenkinsfile`, `.env.example` y `client/nginx.conf` |
 | Montados en HTTP dentro del EC2 sin salida a internet por el host [4] | Cumplido | El back y MySQL no publican puertos. El front solo publica el 5174, que no está en el Security Group. Reglas de entrada: 22, 80, 443, 8080 y 3306. |
-| Dominio por DuckDNS apuntando a la IP del EC2 | Cumplido | `danielita05.duckdns.org` apunta a la IP elástica de la EC2 |
+| Dominio por DuckDNS apuntando a la IP del EC2 | Cumplido | `jid-equipo-devops.duckdns.org` apunta a la IP elástica de la EC2 del equipo |
 | Entorno para certbot y renovación de certificados | Cumplido | Contenedor `nginx` + `certbot` en `~/environment`, compartido por los tres proyectos |
 | Proxy inverso y HTTPS | Cumplido | Bloques `location /prestalab/` y `/prestalab-api/` en el `default.conf`. Paso 5 de la guía. |
-| Accesibles desde fuera por dominio y HTTPS [5] | Cumplido | `https://danielita05.duckdns.org/prestalab/`, una sola configuración HTTPS para todas las apps |
+| Accesibles desde fuera por dominio y HTTPS [5] | Cumplido | `https://jid-equipo-devops.duckdns.org/prestalab/`, una sola configuración HTTPS para todas las apps (`/vante/`, `/prestalab/`) |
 
 ## Opcionales (puntos extra)
 
