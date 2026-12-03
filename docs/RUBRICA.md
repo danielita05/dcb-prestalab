@@ -9,7 +9,7 @@ Todo está desplegado en la EC2 y publicado en la EC2 del equipo: https://jid-eq
 | Requerimiento | Estado | Evidencia |
 |---|:---:|---|
 | Objetivo alcanzable que resuelve una problemática | Cumplido | Control del préstamo de equipo de laboratorio, sin papel y con historial de quién autorizó cada préstamo. Ver la introducción del [README](../README.md). |
-| Backend, frontend y conexión a base de datos | Cumplido | `service/` (Spring Boot), `client/` (React) y MySQL 8 en `docker-compose.yml` |
+| Backend, frontend y conexión a base de datos | Cumplido | `service/` (Spring Boot), `client/` (React) y MySQL 8 en el contenedor compartido `mysql-db` (una base por proyecto) |
 | Montado en AWS dentro de un EC2 | Cumplido | [DESPLIEGUE.md](DESPLIEGUE.md), pasos 0 a 5 |
 | Contexto de seguridad [1] | Cumplido | Login con JWT, BCrypt, validación en front y back, `@PreAuthorize` por rol, 401/403, cuentas desactivables. Ver `SecurityConfig`, `JwtFilter` y la sección Seguridad del README. |
 | Módulos funcionales repartidos entre roles | Cumplido | Alumno: catálogo y mis préstamos. Encargado: inicio y solicitudes. Super Admin: además equipos, laboratorios y usuarios. |
