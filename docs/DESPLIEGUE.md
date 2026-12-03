@@ -2,7 +2,7 @@
 
 Guía paso a paso para dejar PrestaLab corriendo en la EC2, desplegado por Jenkins con un pipeline de **test** y otro de **prod**, y publicado con HTTPS en un dominio de DuckDNS.
 
-En la misma EC2 conviven **tres proyectos** (el de cada integrante del equipo). Por eso todo lo de PrestaLab lleva el prefijo `prestalab-` (contenedores, red, volumen e imágenes) y solo publica un puerto en el host.
+En la misma EC2 conviven **tres proyectos** (el de cada integrante del equipo). Por eso todo lo de PrestaLab lleva el prefijo `prestalab-` (contenedores, red e imágenes) y solo publica un puerto en el host. Los tres proyectos usan **un solo contenedor de MySQL**, `mysql-db`, cada uno con su propia base y usuario.
 
 ## 0. Lo que ya debe existir en la EC2
 
@@ -35,9 +35,9 @@ Los puertos de los contenedores **no** se abren en el Security Group. Todo entra
 |---|---|---|
 | `prestalab-front` | 5174 (solo lo usa el nginx de la EC2) | 80 |
 | `prestalab-back` | ninguno | 8080 |
-| `prestalab-mysql` | `127.0.0.1:3307`, solo dentro de la EC2 | 3306 |
+| `mysql-db` (compartido) | ninguno | 3306 |
 
-El back solo se ve dentro de la red `prestalab-net`. MySQL además escucha en `127.0.0.1:3307` de la EC2, que no es alcanzable desde internet, para poder abrir la base con DataGrip por un túnel SSH (ver sección 7.1). El front reenvía `/prestalab-api/` al back por esa red. El 5174 no está en el Security Group, así que desde internet no se alcanza.
+El back solo se ve dentro de la red `prestalab-net`, y llega a MySQL por la red compartida `vante-net`. El front reenvía `/prestalab-api/` al back por `prestalab-net`. El 5174 no está en el Security Group, así que desde internet no se alcanza.
 
 Si otro proyecto del equipo ya usa el 5174, cambia el puerto izquierdo de `prestalab-front` en `docker-compose.yml` y el `proxy_pass` del paso 5.
 
@@ -49,7 +49,8 @@ Las variables de entorno y el acceso a GitHub se guardan como **credentials** de
 
 1. Copia `.env.example` a un archivo en tu computadora, por ejemplo `prestalab.env`.
 2. Cambia los valores. Como mínimo:
-   - `ENV_DB_PASSWORD` y `ENV_DB_ROOT_PASSWORD`: contraseñas nuevas.
+   - `ENV_DB_PASSWORD`: la contraseña del usuario `prestalab` en `mysql-db`.
+   - `ENV_DB_URL`: `jdbc:mysql://mysql-db:3306/prestalab?...` (como en `.env.example`).
    - `ENV_JWT_SECRET`: una cadena larga y aleatoria, de 32 caracteres o más. Puedes generarla con `openssl rand -base64 48`.
    - `ENV_ADMIN_PASSWORD`: la contraseña del Super Admin (mínimo 8 caracteres, con letra y número).
    - `ENV_CORS_ORIGINS`: `https://tudominio.duckdns.org`.
@@ -105,10 +106,10 @@ Con un solo webhook basta: Jenkins revisa qué rama cambió y solo dispara la ta
 ### Qué hace el pipeline
 
 1. **Pruebas:** corre las 23 pruebas del back (`mvn test`) en un contenedor de Maven. Si alguna falla, el pipeline se detiene y no se toca lo que ya está desplegado.
-2. **Detener servicios:** `docker compose down`. No borra el volumen, así que los datos de MySQL se conservan.
-3. **Eliminar imágenes:** borra solo las imágenes de PrestaLab, no la de MySQL.
+2. **Detener servicios:** `docker compose down`. MySQL vive en `mysql-db`, fuera de este compose, así que los datos no se tocan.
+3. **Eliminar imágenes:** borra solo las imágenes de PrestaLab.
 4. **Construir proyecto:** `docker compose build --no-cache`.
-5. **Levantar servicios:** `docker compose up -d`. MySQL arranca primero y el back espera a que esté sano.
+5. **Levantar servicios:** `docker compose up -d`. El back se conecta a `mysql-db`, que ya está corriendo.
 6. **Verificar:** espera hasta que `/health` del back responda. Si no responde, muestra los logs del back y marca el build como fallido.
 
 ## 4. Flujo de ramas
@@ -179,17 +180,15 @@ docker exec prestalab-front wget -qO- http://prestalab-back:8080/health
 curl -s https://tudominio.duckdns.org/prestalab-api/health
 ```
 
-### 7.1 Ver la base de producción en DataGrip
+### 7.1 Ver la base de producción
 
-1. Nueva conexión MySQL.
-2. Pestaña **SSH/SSL**: activa *Use SSH tunnel*.
-   - Host: IP de la EC2. Puerto: 22. Usuario: `ubuntu`.
-   - Autenticación: *Key pair*, con la llave `.pem` de la EC2.
-3. Pestaña **General**:
-   - Host: `127.0.0.1`. Puerto: `3307`.
-   - Usuario, contraseña y base: los valores de `ENV_DB_USERNAME`, `ENV_DB_PASSWORD` y `ENV_DB_NAME`.
+Desde la EC2:
 
-El puerto 3307 no se abre en el Security Group: solo se llega a él a través del túnel SSH.
+```bash
+docker exec -it mysql-db mysql -u prestalab -p prestalab
+```
+
+MySQL no publica puertos en el host.
 
 ## 8. Problemas comunes
 
@@ -204,4 +203,4 @@ El puerto 3307 no se abre en el Security Group: solo se llega a él a través de
 | `port is already allocated` | Otro proyecto del equipo ya usa el 5174 | Cambia el puerto del front en el compose y en nginx |
 | No hay memoria al construir | La EC2 tiene poca RAM y la comparten tres proyectos y Jenkins | Agrega swap: `sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile` |
 | No aparece "Instalar app" | La página no está en HTTPS, o ya está instalada | Ábrela con `https://` |
-| Se perdieron los datos | Se corrió `docker compose down -v` | No uses `-v`, ese flag borra el volumen de MySQL |
+| El back no conecta a la base | `mysql-db` apagado o sin la base `prestalab` | `docker start mysql-db` y revisa que exista la base y el usuario |

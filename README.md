@@ -113,7 +113,7 @@ Flujo: `main` → `develop` → **PR** a `test` → **PR** a `prod`. Nunca se ha
 
 ## Correr en local
 
-Requisitos: Docker Desktop.
+Requisitos: Docker Desktop y el MySQL compartido del equipo (contenedor `mysql-db` en la red `vante-net`) con la base `prestalab` y su usuario creados.
 
 ```bash
 cp .env.example .env
@@ -125,8 +125,8 @@ docker compose up -d --build
 | App | http://localhost:5174/prestalab/ |
 | API | http://localhost:5174/prestalab-api/health |
 
-El back y MySQL no publican puertos en el host, solo se alcanzan por la red `prestalab-net`.
-Para entrar a MySQL: `docker exec -it prestalab-mysql mysql -u prestalab -p`.
+El back no publica puertos en el host. Se conecta a MySQL por la red `vante-net`.
+Para entrar a MySQL: `docker exec -it mysql-db mysql -u prestalab -p prestalab`.
 
 Para desarrollar el front con recarga en vivo, apunta el proxy de `vite.config.js` al back (por ejemplo, publicando temporalmente su puerto) y corre:
 
@@ -155,8 +155,7 @@ Se crean solas la primera vez si `ENV_SEED_DEMO=true`:
 | `ENV_SERVER_PORT` | Puerto interno del back (8080) |
 | `ENV_DB_NAME` | Nombre de la base de datos |
 | `ENV_DB_USERNAME` / `ENV_DB_PASSWORD` | Usuario de MySQL que usa el back |
-| `ENV_DB_ROOT_PASSWORD` | Contraseña de root de MySQL |
-| `ENV_DB_URL` | URL JDBC, apunta al alias `prestalab-mysql` |
+| `ENV_DB_URL` | URL JDBC, apunta al contenedor compartido `mysql-db` |
 | `ENV_JWT_SECRET` | Clave para firmar los tokens, **mínimo 32 caracteres** |
 | `ENV_JWT_EXPIRATION_MINUTES` | Duración de la sesión |
 | `ENV_CORS_ORIGINS` | Orígenes permitidos, separados por coma |
