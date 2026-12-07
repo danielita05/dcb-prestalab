@@ -1,6 +1,7 @@
-const API = import.meta.env.VITE_API_URL || "/prestalab-api";
-const TOKEN_KEY = "prestalab_token";
-const USER_KEY = "prestalab_user";
+const APP = import.meta.env.BASE_URL.replaceAll("/", "") || "prestalab";
+const API = import.meta.env.VITE_API_URL || `/${APP}-api`;
+const TOKEN_KEY = `${APP}_token`;
+const USER_KEY = `${APP}_user`;
 
 export const session = {
   token: () => localStorage.getItem(TOKEN_KEY),
@@ -18,7 +19,7 @@ export const session = {
   clear: () => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
-    if ("caches" in window) caches.delete("prestalab-api");
+    if ("caches" in window) caches.delete(`${APP}-api`);
   },
 };
 

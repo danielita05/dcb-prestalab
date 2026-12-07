@@ -13,7 +13,7 @@ pipeline {
                         env.ENV_SUFFIX = '-test'
                         env.ENV_FRONT_PORT = '5184'
                         env.ENV_DB_URL = 'jdbc:mysql://mysql-db:3306/prestalab_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Mexico_City'
-                        env.ENV_CORS_ORIGINS = 'https://jid-equipo-devops-test.duckdns.org'
+                        env.ENV_APP_PATH = 'prestalab-test'
                     } else {
                         env.COMPOSE_PROJECT_NAME = 'prestalab'
                         env.ENV_SUFFIX = ''
