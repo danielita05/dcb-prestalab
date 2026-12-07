@@ -58,6 +58,17 @@ pipeline {
                 '''
             }
         }
+        stage('Preparar base de datos') {
+            when {
+                expression { env.ENV_SUFFIX == '-test' }
+            }
+            steps {
+                echo 'Creando la base prestalab_test si no existe...'
+                sh '''
+                    echo "CREATE DATABASE IF NOT EXISTS prestalab_test; GRANT ALL PRIVILEGES ON prestalab_test.* TO 'prestalab'@'%';" | docker exec -i mysql-db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"'
+                '''
+            }
+        }
         stage('Levantar servicios') {
             steps {
                 echo 'Levantando contenedores...'
