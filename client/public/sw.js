@@ -1,9 +1,10 @@
 const VERSION = "v1";
-const SHELL = "prestalab-shell-" + VERSION;
-const ASSETS = "prestalab-assets-" + VERSION;
-const API = "prestalab-api";
-const BASE = "/prestalab/";
-const API_PREFIX = "/prestalab-api/";
+const BASE = new URL(self.registration.scope).pathname;
+const APP = BASE.replaceAll("/", "");
+const SHELL = APP + "-shell-" + VERSION;
+const ASSETS = APP + "-assets-" + VERSION;
+const API = APP + "-api";
+const API_PREFIX = "/" + APP + "-api/";
 const PRECACHE = [BASE, BASE + "manifest.webmanifest", BASE + "favicon.svg", BASE + "icon-192.png", BASE + "icon-512.png"];
 
 self.addEventListener("install", (event) => {

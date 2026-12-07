@@ -41,7 +41,7 @@ export default function Login() {
           </div>
           <span>PrestaLab</span>
         </div>
-        <h1>Préstamo de equipo de laboratorio, sin papeleo.</h1>
+        <h1>XD</h1>
         <ul className="hero-list">
           <li><Sparkles size={20} /> Consulta qué equipo está disponible al momento</li>
           <li><Timer size={20} /> Solicita y da seguimiento a tus préstamos</li>

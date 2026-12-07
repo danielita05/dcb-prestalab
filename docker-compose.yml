@@ -1,9 +1,9 @@
 services:
   prestalab-back:
-    image: prestalab-back:v1.0
+    image: prestalab-back${ENV_SUFFIX:-}:v1.0
     build:
       context: ./service
-    container_name: prestalab-back
+    container_name: prestalab-back${ENV_SUFFIX:-}
     environment:
       DC_SERVER_PORT: ${ENV_SERVER_PORT}
       DC_DB_URL: ${ENV_DB_URL}
@@ -23,12 +23,14 @@ services:
     restart: unless-stopped
 
   prestalab-front:
-    image: prestalab-front:v1.0
+    image: prestalab-front${ENV_SUFFIX:-}:v1.0
     build:
       context: ./client
-    container_name: prestalab-front
+      args:
+        APP_PATH: ${ENV_APP_PATH:-prestalab}
+    container_name: prestalab-front${ENV_SUFFIX:-}
     ports:
-      - "5174:80"
+      - "${ENV_FRONT_PORT:-5174}:80"
     depends_on:
       - prestalab-back
     networks:
@@ -37,6 +39,6 @@ services:
 
 networks:
   prestalab-net:
-    name: prestalab-net
+    name: prestalab-net${ENV_SUFFIX:-}
   vante-net:
     external: true
