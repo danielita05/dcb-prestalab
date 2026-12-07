@@ -26,6 +26,8 @@ services:
     image: prestalab-front${ENV_SUFFIX:-}:v1.0
     build:
       context: ./client
+      args:
+        APP_PATH: ${ENV_APP_PATH:-prestalab}
     container_name: prestalab-front${ENV_SUFFIX:-}
     ports:
       - "${ENV_FRONT_PORT:-5174}:80"
